@@ -1,0 +1,52 @@
+
+/* v2.1: local clocks and language controls */
+.header-controls { display: flex; align-items: center; gap: 17px; flex: 0 0 auto; }
+.clock-pair { display: flex; align-items: center; gap: 18px; }
+.clock-pair .readout-clock { display: grid; min-width: 75px; }
+.clock-pair .readout-clock span { color: #8294ac; font: 8px var(--mono); letter-spacing: .1em; }
+.clock-pair .readout-clock strong { grid-column: auto; margin-top: 3px; color: #d7e2f0; font: 700 11px var(--mono); letter-spacing: .08em; }
+.language-switch { display: inline-flex; align-items: center; gap: 7px; padding: 7px 9px; border: 1px solid var(--line); color: var(--dim); font: 9px var(--mono); letter-spacing: .1em; white-space: nowrap; }
+.language-switch button { padding: 0; border: 0; background: transparent; color: #8395ab; cursor: pointer; font: 700 9px var(--mono); letter-spacing: .1em; }
+.language-switch button[aria-pressed="true"] { color: var(--cyan); }
+.language-switch button:hover, .language-switch button:focus-visible { color: var(--ink); }
+.language-switch button:focus-visible { outline: 1px solid var(--cyan); outline-offset: 4px; }
+
+@media (max-width: 1180px) {
+  .ship-readouts { gap: 13px; }
+  .clock-pair { gap: 10px; }
+  .clock-pair .readout-clock { display: grid; min-width: 66px; }
+  .clock-pair .readout-clock span { font-size: 7px; }
+  .clock-pair .readout-clock strong { font-size: 9px; }
+  .header-controls { gap: 9px; }
+}
+@media (max-width: 970px) {
+  .command-header { flex-wrap: wrap; }
+  .ship-readouts { margin-left: auto; }
+  .connection-readout, .sector-readout { display: none; }
+  .header-controls { margin-left: 0; }
+}
+@media (max-width: 720px) {
+  .command-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand controls" "clocks clocks";
+    row-gap: 9px;
+    padding: 9px 12px 8px;
+  }
+  .insignia { grid-area: brand; }
+  .ship-readouts { grid-area: clocks; display: flex; justify-content: flex-end; margin: 0; }
+  .clock-pair { width: 100%; justify-content: flex-end; gap: 22px; }
+  .clock-pair .readout-clock { min-width: 83px; }
+  .clock-pair .readout-clock span { font-size: 7px; }
+  .clock-pair .readout-clock strong { font-size: 10px; }
+  .header-controls { grid-area: controls; gap: 8px; }
+  .language-switch { padding: 7px 8px; }
+  .language-switch button { font-size: 8px; }
+  .system-toggle { padding: 8px 9px; }
+}
+@media (max-width: 390px) {
+  .ship-readouts { display: flex; }
+  .clock-pair { justify-content: space-between; gap: 8px; }
+  .clock-pair .readout-clock { min-width: 0; }
+  .clock-pair .readout-clock strong { font-size: 9px; }
+}
