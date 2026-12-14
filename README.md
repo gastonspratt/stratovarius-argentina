@@ -1,3 +1,4 @@
+Vista previa de solo lectura de README.md
 README
 Stratovarius Argentina
 Sitio independiente de fans de Stratovarius en Argentina. La navegación se concibe como una exploración desde el puente de mando de una nave: un mapa estelar interactivo conecta sistemas temáticos y archivos sobre la banda y su comunidad.
@@ -68,3 +69,7 @@ README.md: principios editoriales, dirección conceptual y documentación del pr
 Identidad y uso
 Este proyecto es independiente y está realizado por fans. No es un sitio oficial ni está afiliado, patrocinado o aprobado por Stratovarius, sus integrantes, representantes o discográfica.
 Antes de publicar fotografías, logotipos, portadas, letras u otro material de terceros, se debe comprobar que su uso esté autorizado y atribuirlo cuando corresponda.
+Idiomas y relojes
+La interfaz está disponible en español y finés. El selector ES / SUOMI conserva la preferencia en el navegador para las próximas visitas. Los nombres propios de la banda, los títulos originales de canciones y álbumes y las aportaciones personales mantienen su forma original; las traducciones de testimonios se identifican como traducciones cuando se publiquen.
+El puente muestra dos relojes independientes, calculados con zonas horarias IANA: Argentina (America/Argentina/Buenos_Aires) y Finlandia (Europe/Helsinki). Esto permite que el horario de Finlandia cambie automáticamente entre horario estándar y horario de verano. La actualización de los relojes no modifica el sistema estelar ni el destino que la persona está explorando.
+La traducción inicial al finés es una primera versión editorial y debe revisarse con una persona competente en finés antes de considerarse definitiva.
