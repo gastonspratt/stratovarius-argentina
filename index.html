@@ -11,6 +11,7 @@
   <title>Stratovarius Argentina | Puente de mando</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23050914'/%3E%3Cpath d='M32 5 37 23 55 16 43 32 58 43 38 41 32 59 25 41 6 47 20 32 8 18 27 23Z' fill='none' stroke='%2374d8f2' stroke-width='1.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='21' font-weight='bold' fill='%23d9b77b'%3ES/A%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="bridge-upgrades.css">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -19,73 +20,83 @@
   <div class="ambient ambient-two" aria-hidden="true"></div>
   <div class="scanline" aria-hidden="true"></div>
 
-  <a class="skip-link" href="#main-console">Saltar al puente de mando</a>
+  <a class="skip-link" id="skip-link" href="#main-console">Saltar al puente de mando</a>
 
   <header class="command-header">
     <a class="insignia" href="#inicio" aria-label="Stratovarius Argentina, puente de mando">
       <span class="insignia-mark">S<span>/</span>A</span>
       <span class="insignia-type"><strong>STRATOVARIUS</strong><small>ARGENTINA // FAN EXPLORATION NETWORK</small></span>
     </a>
-    <div class="ship-readouts" aria-label="Estado de la nave">
-      <div class="readout"><span class="readout-led"></span><span>ENLACE</span><strong>ESTABLE</strong></div>
-      <div class="readout"><span>SECTOR</span><strong>LOCAL / AR</strong></div>
-      <div class="readout readout-clock"><span>HORA DE NAVEGACIÓN</span><strong id="ship-clock">--:--:--</strong></div>
+    <div class="ship-readouts" id="ship-readouts" aria-label="Estado de la nave">
+      <div class="readout connection-readout"><span class="readout-led"></span><span id="label-link">ENLACE</span><strong id="link-state">ESTABLE</strong></div>
+      <div class="readout sector-readout"><span id="label-sector">SECTOR</span><strong id="sector-state">ARG ↔ FIN</strong></div>
+      <div class="clock-pair" aria-label="Hora local en Argentina y Finlandia">
+        <div class="readout readout-clock"><span id="clock-ar-label">ARGENTINA</span><strong id="clock-ar">--:--:--</strong></div>
+        <div class="readout readout-clock"><span id="clock-fi-label">FINLANDIA</span><strong id="clock-fi">--:--:--</strong></div>
+      </div>
     </div>
-    <button class="system-toggle" id="system-toggle" type="button" aria-expanded="false" aria-controls="system-rail">SISTEMAS</button>
+    <div class="header-controls">
+      <div class="language-switch" role="group" aria-label="Seleccionar idioma" id="language-switch">
+        <button id="language-es" type="button" data-language="es" aria-pressed="true">ES</button>
+        <span aria-hidden="true">/</span>
+        <button id="language-fi" type="button" data-language="fi" aria-pressed="false">SUOMI</button>
+      </div>
+      <button class="system-toggle" id="system-toggle" type="button" aria-expanded="false" aria-controls="system-rail">SISTEMAS</button>
+    </div>
   </header>
 
   <main class="workspace" id="main-console">
     <aside class="system-rail" id="system-rail" aria-label="Catálogo de sistemas estelares">
       <div class="panel-heading">
-        <span class="panel-kicker">NAVEGACIÓN</span>
-        <span class="panel-count">CATÁLOGO <b>06</b></span>
+        <span class="panel-kicker" id="rail-nav-label">NAVEGACIÓN</span>
+        <span class="panel-count"><span id="catalog-label">CATÁLOGO</span> <b>06</b></span>
       </div>
-      <h1 class="rail-title">SISTEMAS<br><em>DETECTADOS</em></h1>
-      <p class="rail-description">Seleccioná una señal para establecer el destino de exploración.</p>
+      <h1 class="rail-title" id="rail-title">SISTEMAS<br><em>DETECTADOS</em></h1>
+      <p class="rail-description" id="rail-description">Seleccioná una señal para establecer el destino de exploración.</p>
       <div class="system-list" id="system-list">
         <button class="system-entry is-active" type="button" data-system="stratovarius" aria-pressed="true">
-          <span class="entry-index">01</span><span class="entry-signal signal-blue"></span><span class="entry-copy"><strong>STRATOVARIUS</strong><small>ORIGEN / ARCHIVO CENTRAL</small></span>
+          <span class="entry-index">01</span><span class="entry-signal signal-blue"></span><span class="entry-copy"><strong data-system-name="stratovarius">STRATOVARIUS</strong><small data-system-meta="stratovarius">ORIGEN / ARCHIVO CENTRAL</small></span>
         </button>
         <button class="system-entry" type="button" data-system="tempus" aria-pressed="false">
-          <span class="entry-index">02</span><span class="entry-signal signal-gold"></span><span class="entry-copy"><strong>TEMPUS</strong><small>TIEMPO / MEMORIA</small></span>
+          <span class="entry-index">02</span><span class="entry-signal signal-gold"></span><span class="entry-copy"><strong data-system-name="tempus">TEMPUS</strong><small data-system-meta="tempus">TIEMPO / MEMORIA</small></span>
         </button>
         <button class="system-entry" type="button" data-system="identidad" aria-pressed="false">
-          <span class="entry-index">03</span><span class="entry-signal signal-violet"></span><span class="entry-copy"><strong>IDENTIDAD</strong><small>BÚSQUEDA / LIBERTAD</small></span>
+          <span class="entry-index">03</span><span class="entry-signal signal-violet"></span><span class="entry-copy"><strong data-system-name="identidad">IDENTIDAD</strong><small data-system-meta="identidad">BÚSQUEDA / LIBERTAD</small></span>
         </button>
         <button class="system-entry" type="button" data-system="gaia" aria-pressed="false">
-          <span class="entry-index">04</span><span class="entry-signal signal-green"></span><span class="entry-copy"><strong>GAIA</strong><small>PLANETA / SUPERVIVENCIA</small></span>
+          <span class="entry-index">04</span><span class="entry-signal signal-green"></span><span class="entry-copy"><strong data-system-name="gaia">GAIA</strong><small data-system-meta="gaia">PLANETA / SUPERVIVENCIA</small></span>
         </button>
         <button class="system-entry" type="button" data-system="argentina" aria-pressed="false">
-          <span class="entry-index">05</span><span class="entry-signal signal-cyan"></span><span class="entry-copy"><strong>ARGENTINA</strong><small>RECITALES / COMUNIDAD</small></span>
+          <span class="entry-index">05</span><span class="entry-signal signal-cyan"></span><span class="entry-copy"><strong data-system-name="argentina">ARGENTINA</strong><small data-system-meta="argentina">RECITALES / COMUNIDAD</small></span>
         </button>
         <button class="system-entry" type="button" data-system="radar" aria-pressed="false">
-          <span class="entry-index">06</span><span class="entry-signal signal-red"></span><span class="entry-copy"><strong>RADAR</strong><small>SEÑALES / ACTUALIDAD</small></span>
+          <span class="entry-index">06</span><span class="entry-signal signal-red"></span><span class="entry-copy"><strong data-system-name="radar">RADAR</strong><small data-system-meta="radar">SEÑALES / ACTUALIDAD</small></span>
         </button>
       </div>
       <div class="rail-foot">
-        <span class="tiny-label">CARTA ESTELAR</span>
+        <span class="tiny-label" id="rail-chart-label">CARTA ESTELAR</span>
         <span class="rail-coordinates">COORD. 34°36′ S / 58°22′ O</span>
       </div>
     </aside>
 
-    <section class="map-console" aria-label="Mapa estelar interactivo">
+    <section class="map-console" id="map-console" aria-label="Mapa estelar interactivo">
       <div class="map-topline">
-        <div><span class="live-mark"></span><span class="map-overline">PUENTE DE MANDO</span><span class="map-divider">/</span><strong>CARTA ESTELAR</strong></div>
+        <div><span class="live-mark"></span><span class="map-overline" id="bridge-label">PUENTE DE MANDO</span><span class="map-divider">/</span><strong id="chart-label">CARTA ESTELAR</strong></div>
         <div class="map-tools"><span id="map-mode">VISTA GENERAL</span><button class="tool-button" id="recenter-map" type="button">RECALIBRAR</button><button class="tool-button" id="scan-map" type="button">ESCANEAR</button></div>
       </div>
 
       <div class="mobile-system-strip" id="mobile-system-strip" aria-label="Seleccionar sistema">
-        <button class="mobile-system is-active" type="button" data-system="stratovarius">STRATOVARIUS</button>
-        <button class="mobile-system" type="button" data-system="tempus">TEMPUS</button>
-        <button class="mobile-system" type="button" data-system="identidad">IDENTIDAD</button>
-        <button class="mobile-system" type="button" data-system="gaia">GAIA</button>
-        <button class="mobile-system" type="button" data-system="argentina">ARGENTINA</button>
-        <button class="mobile-system" type="button" data-system="radar">RADAR</button>
+        <button class="mobile-system is-active" type="button" data-system="stratovarius"><span data-system-name="stratovarius">STRATOVARIUS</span></button>
+        <button class="mobile-system" type="button" data-system="tempus"><span data-system-name="tempus">TEMPUS</span></button>
+        <button class="mobile-system" type="button" data-system="identidad"><span data-system-name="identidad">IDENTIDAD</span></button>
+        <button class="mobile-system" type="button" data-system="gaia"><span data-system-name="gaia">GAIA</span></button>
+        <button class="mobile-system" type="button" data-system="argentina"><span data-system-name="argentina">ARGENTINA</span></button>
+        <button class="mobile-system" type="button" data-system="radar"><span data-system-name="radar">RADAR</span></button>
       </div>
 
       <div class="map-frame" id="map-frame">
-        <div class="map-corner corner-tl"><span>MAPA ACTIVO</span><b>NX-07 / 6 SYSTEMS</b></div>
-        <div class="map-corner corner-tr"><span>PROFUNDIDAD</span><b>0.84 AU</b></div>
+        <div class="map-corner corner-tl"><span id="map-active-label">MAPA ACTIVO</span><b>NX-07 / 6 SYSTEMS</b></div>
+        <div class="map-corner corner-tr"><span id="map-depth-label">PROFUNDIDAD</span><b>0.84 AU</b></div>
         <svg class="star-map" id="star-map" viewBox="0 0 1000 700" role="group" aria-label="Mapa con seis sistemas estelares seleccionables">
           <defs>
             <radialGradient id="star-core"><stop offset="0" stop-color="#ffffff"/><stop offset=".24" stop-color="#b9f1ff"/><stop offset="1" stop-color="#46a9d0" stop-opacity="0"/></radialGradient>
@@ -110,38 +121,38 @@
           <g class="system-node is-active" data-system="stratovarius" role="button" tabindex="0" aria-label="Explorar sistema Stratovarius" aria-pressed="true" transform="translate(170 178)">
             <circle class="node-orbit orbit-large" r="83"/><circle class="node-orbit orbit-small" r="52"/>
             <circle class="node-halo" r="38"/><circle class="node-core" r="8"/><circle class="node-ping" r="17"/>
-            <text class="node-code" x="0" y="-104" text-anchor="middle">SA-01</text><text class="node-name" x="0" y="112" text-anchor="middle">STRATOVARIUS</text>
+            <text class="node-code" x="0" y="-104" text-anchor="middle">SA-01</text><text class="node-name" data-system-name="stratovarius" x="0" y="112" text-anchor="middle">STRATOVARIUS</text>
           </g>
           <g class="system-node node-tempus" data-system="tempus" role="button" tabindex="0" aria-label="Explorar sistema Tempus" aria-pressed="false" transform="translate(390 116)">
             <circle class="node-orbit orbit-large" r="65"/><circle class="node-halo" r="31"/><circle class="node-core" r="7"/><circle class="node-ping" r="14"/>
-            <text class="node-code" x="0" y="-84" text-anchor="middle">SA-02</text><text class="node-name" x="0" y="93" text-anchor="middle">TEMPUS</text>
+            <text class="node-code" x="0" y="-84" text-anchor="middle">SA-02</text><text class="node-name" data-system-name="tempus" x="0" y="93" text-anchor="middle">TEMPUS</text>
           </g>
           <g class="system-node node-identidad" data-system="identidad" role="button" tabindex="0" aria-label="Explorar sistema Identidad" aria-pressed="false" transform="translate(620 200)">
             <circle class="node-orbit orbit-large" r="72"/><circle class="node-halo" r="34"/><circle class="node-core" r="7"/><circle class="node-ping" r="15"/>
-            <text class="node-code" x="0" y="-91" text-anchor="middle">SA-03</text><text class="node-name" x="0" y="101" text-anchor="middle">IDENTIDAD</text>
+            <text class="node-code" x="0" y="-91" text-anchor="middle">SA-03</text><text class="node-name" data-system-name="identidad" x="0" y="101" text-anchor="middle">IDENTIDAD</text>
           </g>
           <g class="system-node node-gaia" data-system="gaia" role="button" tabindex="0" aria-label="Explorar sistema Gaia" aria-pressed="false" transform="translate(250 484)">
             <circle class="node-orbit orbit-large" r="58"/><circle class="node-halo" r="29"/><circle class="node-core" r="7"/><circle class="node-ping" r="14"/>
-            <text class="node-code" x="0" y="-78" text-anchor="middle">SA-04</text><text class="node-name" x="0" y="87" text-anchor="middle">GAIA</text>
+            <text class="node-code" x="0" y="-78" text-anchor="middle">SA-04</text><text class="node-name" data-system-name="gaia" x="0" y="87" text-anchor="middle">GAIA</text>
           </g>
           <g class="system-node node-argentina" data-system="argentina" role="button" tabindex="0" aria-label="Explorar sistema Argentina" aria-pressed="false" transform="translate(468 410)">
             <circle class="node-orbit orbit-large" r="73"/><circle class="node-halo" r="34"/><circle class="node-core" r="7"/><circle class="node-ping" r="15"/>
-            <text class="node-code" x="0" y="-92" text-anchor="middle">SA-05</text><text class="node-name" x="0" y="102" text-anchor="middle">ARGENTINA</text>
+            <text class="node-code" x="0" y="-92" text-anchor="middle">SA-05</text><text class="node-name" data-system-name="argentina" x="0" y="102" text-anchor="middle">ARGENTINA</text>
           </g>
           <g class="system-node node-radar" data-system="radar" role="button" tabindex="0" aria-label="Explorar sistema Radar" aria-pressed="false" transform="translate(690 515)">
             <circle class="node-orbit orbit-large" r="55"/><circle class="node-halo" r="27"/><circle class="node-core" r="7"/><circle class="node-ping" r="13"/>
-            <text class="node-code" x="0" y="-75" text-anchor="middle">SA-06</text><text class="node-name" x="0" y="84" text-anchor="middle">RADAR</text>
+            <text class="node-code" x="0" y="-75" text-anchor="middle">SA-06</text><text class="node-name" data-system-name="radar" x="0" y="84" text-anchor="middle">RADAR</text>
           </g>
           <g class="map-distant-points" aria-hidden="true">
             <circle cx="830" cy="265" r="2"/><circle cx="90" cy="355" r="1.8"/><circle cx="540" cy="76" r="2"/><circle cx="900" cy="540" r="2"/><circle cx="360" cy="594" r="1.5"/><circle cx="760" cy="88" r="1.5"/>
           </g>
         </svg>
         <div class="map-crosshair" aria-hidden="true"><span></span><i></i></div>
-        <div class="map-footer-left"><span>ORIGEN DE SEÑAL</span><b>RED DE FANS / ARG</b></div>
-        <div class="map-footer-right"><span>ESCALA DE MAPA</span><b>NO REPRESENTA DISTANCIAS REALES</b></div>
+        <div class="map-footer-left"><span id="signal-origin-label">ORIGEN DE SEÑAL</span><b>RED DE FANS / ARG</b></div>
+        <div class="map-footer-right"><span id="map-scale-label">ESCALA DE MAPA</span><b>NO REPRESENTA DISTANCIAS REALES</b></div>
         <div class="scan-flash" id="scan-flash" aria-hidden="true"></div>
       </div>
-      <div class="map-statusbar"><span><i class="status-led"></i> SISTEMA DE NAVEGACIÓN ACTIVO</span><span id="selection-status">DESTINO ACTUAL: STRATOVARIUS</span><span>INTERACCIÓN: MOUSE / TÁCTIL / TECLADO</span></div>
+      <div class="map-statusbar"><span><i class="status-led"></i> <span id="nav-active-label">SISTEMA DE NAVEGACIÓN ACTIVO</span></span><span id="selection-status">DESTINO ACTUAL: STRATOVARIUS</span><span id="interaction-label">INTERACCIÓN: MOUSE / TÁCTIL / TECLADO</span></div>
     </section>
 
     <aside class="detail-panel" id="detail-panel" aria-live="polite">
@@ -149,21 +160,21 @@
       <div class="detail-signal-wrap"><span class="detail-signal signal-blue" id="detail-signal"></span><span class="detail-signal-label" id="detail-type">ARCHIVO CENTRAL</span></div>
       <h2 class="detail-title" id="detail-title">STRATO<br>VARIUS</h2>
       <p class="detail-summary" id="detail-summary">Origen del recorrido. Historia, integrantes, discografía y material documentado de la banda.</p>
-      <div class="detail-divider"><span>DESTINOS DEL SISTEMA</span><span id="destination-count">04</span></div>
+      <div class="detail-divider"><span id="destinations-label">DESTINOS DEL SISTEMA</span><span id="destination-count">04</span></div>
       <div class="destination-list" id="destination-list">
         <button class="destination" type="button" data-destination="historia"><span class="destination-orbit"><i></i></span><span><strong>HISTORIA</strong><small>ORIGEN Y CRONOLOGÍA</small></span><b class="destination-state">ARCHIVO</b></button>
         <button class="destination" type="button" data-destination="integrantes"><span class="destination-orbit"><i></i></span><span><strong>INTEGRANTES</strong><small>FORMACIONES Y MÚSICOS</small></span><b class="destination-state">ARCHIVO</b></button>
         <button class="destination" type="button" data-destination="discografia"><span class="destination-orbit"><i></i></span><span><strong>DISCOGRAFÍA</strong><small>ÁLBUMES Y LANZAMIENTOS</small></span><b class="destination-state">ARCHIVO</b></button>
         <button class="destination" type="button" data-destination="multimedia"><span class="destination-orbit"><i></i></span><span><strong>MEDIA</strong><small>VIDEOS Y REGISTROS</small></span><b class="destination-state">ARCHIVO</b></button>
       </div>
-      <div class="detail-bottom" id="detail-bottom"><span>ARCHIVOS INDEXADOS</span><strong id="archive-count">00 / 04</strong></div>
+      <div class="detail-bottom" id="detail-bottom"><span id="indexed-label">ARCHIVOS INDEXADOS</span><strong id="archive-count">00 / 04</strong></div>
     </aside>
   </main>
 
   <footer class="command-footer">
-    <span>STRATOVARIUS ARGENTINA <b>//</b> FAN PROJECT INDEPENDIENTE</span>
-    <span>LA INTERPRETACIÓN ES LIBRE. EL CONTEXTO SE DOCUMENTA.</span>
-    <a href="https://github.com/gastonspratt/stratovarius-argentina" target="_blank" rel="noopener noreferrer">REGISTRO DEL PROYECTO</a>
+    <span id="footer-project">STRATOVARIUS ARGENTINA <b>//</b> FAN PROJECT INDEPENDIENTE</span>
+    <span id="footer-editorial">LA INTERPRETACIÓN ES LIBRE. EL CONTEXTO SE DOCUMENTA.</span>
+    <a href="https://github.com/gastonspratt/stratovarius-argentina" target="_blank" rel="noopener noreferrer"><span id="footer-repo-label">REGISTRO DEL PROYECTO</span></a>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
